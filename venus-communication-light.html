@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venus Communication — We Elevate Brands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{
+  --P:#4B2E83;--PD:#321d5c;--PL:#7B5EC4;--PG:rgba(75,46,131,.12);
+  --G:#B8960C;--GL:#D4AF37;--GA:rgba(184,150,12,.1);
+  --BG:#F8F6F1;--BG2:#FFFFFF;--BG3:#F2EFE8;
+  --TX:#0F0D1A;--TX2:#4A4560;--TX3:#8A86A0;
+  --BDR:rgba(15,13,26,.08);--BDR2:rgba(15,13,26,.14);
+  --SF:'Cormorant Garamond',Georgia,serif;
+  --SS:'DM Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --out:cubic-bezier(.16,1,.3,1);
+  --sharp:cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--SS);background:var(--BG);color:var(--TX);overflow-x:hidden;cursor:none}
+
+/* PAPER TEXTURE */
+body::before{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.018;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px}
+
+/* CURSOR */
+#CW{position:fixed;top:0;left:0;pointer-events:none;z-index:99999}
+#CD{position:absolute;width:7px;height:7px;background:var(--P);border-radius:50%;transform:translate(-50%,-50%);transition:width .25s var(--spring),height .25s var(--spring),background .3s}
+#CR{position:absolute;width:36px;height:36px;border:1.5px solid var(--P);border-radius:50%;transform:translate(-50%,-50%);opacity:.3;transition:width .38s var(--spring),height .38s var(--spring),opacity .3s}
+body.cL #CD{width:10px;height:10px;background:var(--GL)}
+body.cL #CR{width:58px;height:58px;opacity:.18;border-color:var(--GL)}
+body.cTxt #CD{width:2px;height:20px;border-radius:1px;background:var(--P)}
+body.cTxt #CR{opacity:0}
+
+/* LOADER */
+#LDR{position:fixed;inset:0;z-index:99998;background:var(--BG2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;transition:opacity 1s var(--ease),visibility 1s}
+#LDR.done{opacity:0;visibility:hidden;pointer-events:none}
+.ld-ring{width:80px;height:80px;position:relative}
+.ld-ring svg{width:100%;height:100%;animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ld-ring-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--SF);font-size:13px;color:var(--P);letter-spacing:.08em}
+.ld-logo{font-family:var(--SF);font-size:38px;font-weight:300;color:var(--TX);letter-spacing:.05em}
+.ld-logo em{color:var(--P);font-style:italic}
+.ld-bar-w{width:200px;height:1px;background:var(--BDR)}
+.ld-bar{height:100%;background:linear-gradient(90deg,var(--P),var(--GL));width:0%;transition:width .05s linear}
+.ld-pct{font-size:10px;letter-spacing:.2em;color:var(--TX3);text-transform:uppercase}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:40px 72px;display:flex;align-items:center;justify-content:space-between;transition:padding .5s var(--ease),background .5s,backdrop-filter .5s,box-shadow .5s}
+nav.scrolled{padding:14px 72px;background:rgba(248,246,241,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 1px 0 var(--BDR)}
+.nlogo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--TX)}
+.nemblem{width:38px;height:38px;flex-shrink:0;transition:transform .65s var(--spring)}
+.nlogo:hover .nemblem{transform:rotate(72deg)}
+.nname b{font-family:var(--SF);font-size:17px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;display:block;color:var(--TX)}
+.nname small{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--G);display:block;margin-top:1px}
+.nlinks{display:flex;gap:40px;list-style:none}
+.nlinks a{color:var(--TX2);text-decoration:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;position:relative;transition:color .3s}
+.nlinks a::after{content:'';position:absolute;bottom:-4px;left:0;right:100%;height:1px;background:var(--P);transition:right .35s var(--ease)}
+.nlinks a:hover,.nlinks a.on{color:var(--G)}
+.nlinks a:hover::after,.nlinks a.on::after{right:0}
+.ncta{padding:10px 26px;border:1.5px solid var(--P);color:var(--P);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;font-weight:600;overflow:hidden;position:relative;transition:color .35s}
+.ncta::before{content:'';position:absolute;inset:0;background:var(--P);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease);z-index:0}
+.ncta:hover{color: white}
+.ncta:hover::before{transform:scaleX(1)}
+.ncta span{position:relative;z-index:1}
+
+/* PAGE SYSTEM */
+.page{display:none}
+.page.active{display:block}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .85s var(--out),transform .85s var(--out)}
+.rv.in{opacity:1;transform:translateY(0)}
+.rvL{opacity:0;transform:translateX(-44px);transition:opacity .85s var(--out),transform .85s var(--out)}
+.rvL.in{opacity:1;transform:translateX(0)}
+.rvR{opacity:0;transform:translateX(44px);transition:opacity .85s var(--out),transform .85s var(--out)}
+.rvR.in{opacity:1;transform:translateX(0)}
+.rvS{opacity:0;transform:scale(.95);transition:opacity .85s var(--out),transform .85s var(--out)}
+.rvS.in{opacity:1;transform:scale(1)}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--BG2)}
+#hc{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero-gradient{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(75,46,131,.04),transparent),radial-gradient(ellipse 40% 40% at 80% 20%,rgba(212,175,55,.06),transparent),radial-gradient(ellipse 50% 50% at 10% 80%,rgba(75,46,131,.05),transparent)}
+.hero-grid-lines{position:absolute;inset:0;z-index:1;opacity:.035;background-image:linear-gradient(var(--TX) 1px,transparent 1px),linear-gradient(90deg,var(--TX) 1px,transparent 1px);background-size:80px 80px}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 40px;max-width:1040px}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:7px 20px;background:rgba(75,46,131,.07);border:1px solid rgba(75,46,131,.15);margin-bottom:36px; margin-top:40px;opacity:0;animation:fu .8s .5s var(--out) forwards}
+.badge span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--P);font-weight:500}
+.bdot{width:5px;height:5px;background:var(--P);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:.2}50%{opacity:1}}
+.htitle{font-family:var(--SF);font-size:clamp(52px,8.5vw,106px);font-weight:300;line-height:1.04;letter-spacing:-.025em;margin-bottom:28px;color:var(--TX)}
+.htitle .chr{display:inline-block;opacity:0;transform:translateY(75%);animation:charUp .6s var(--out) forwards}
+.htitle em{font-style:italic;color:var(--G)}
+@keyframes charUp{to{opacity:1;transform:translateY(0)}}
+.hsub{font-size:clamp(15px,1.8vw,19px);color:var(--TX2);font-weight:300;line-height:1.75;max-width:540px;margin:0 auto 52px;opacity:0;animation:fu .8s 1.1s var(--out) forwards}
+.hbtns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fu .8s 1.3s var(--out) forwards}
+@keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* FLOATING DECORATIVE SHAPES */
+.hfloat{position:absolute;z-index:1;pointer-events:none}
+.hf1{width:340px;height:340px;border-radius:50%;border:1px solid rgba(75,46,131,.07);top:-60px;right:-60px;animation:slowR 55s linear infinite}
+.hf2{width:200px;height:200px;border-radius:50%;border:1px solid rgba(184,150,12,.1);bottom:12%;left:-40px;animation:slowR 38s linear infinite reverse}
+.hf3{width:120px;height:120px;border:1px solid rgba(75,46,131,.08);top:25%;left:6%;transform:rotate(20deg);animation:floatBox 8s ease-in-out infinite}
+.hf4{width:60px;height:60px;border-radius:50%;background:rgba(75,46,131,.04);border:1px solid rgba(75,46,131,.08);bottom:28%;right:8%;animation:floatBox 6s ease-in-out 2s infinite}
+@keyframes slowR{to{transform:rotate(360deg)}}
+@keyframes floatBox{0%,100%{transform:translateY(0) rotate(20deg)}50%{transform:translateY(-18px) rotate(25deg)}}
+
+/* SCROLL INDICATOR */
+.scrollcue{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fu .8s 1.7s var(--out) forwards}
+.scrollcue span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--TX3)}
+.sneedle{width:1px;height:52px;background:rgba(15,13,26,.08);overflow:hidden;position:relative}
+.sneedle::after{content:'';position:absolute;top:-100%;left:0;right:0;height:100%;background:linear-gradient(to bottom,transparent,var(--P));animation:ndl 1.8s ease-in-out infinite}
+@keyframes ndl{0%{top:-100%}100%{top:200%}}
+
+/* BUTTONS */
+.bG{display:inline-flex;align-items:center;gap:10px;padding:15px 38px;background:var(--P);color:white;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;text-decoration:none;border:none;overflow:hidden;position:relative;transition:transform .35s var(--spring),box-shadow .35s;cursor:none}
+.bG::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.12);transform:translateX(-101%);transition:transform .35s var(--ease)}
+.bG:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(75,46,131,.22)}
+.bG:hover::after{transform:translateX(0)}
+.bG span{position:relative;z-index:1}
+.bO{display:inline-flex;align-items:center;gap:10px;padding:15px 38px;border:1.5px solid var(--BDR2);color:var(--TX);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;text-decoration:none;transition:border-color .3s,color .3s,transform .35s var(--spring),background .3s;cursor:none}
+.bO:hover{border-color:var(--P);color:var(--P);transform:translateY(-3px);background:rgba(75,46,131,.03)}
+.tlink{display:inline-flex;align-items:center;gap:8px;color:var(--G);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;font-weight:600;transition:gap .3s var(--spring);cursor:none}
+.tlink:hover{gap:16px}
+
+/* LIVE TICKER */
+.ticker{background:var(--P);padding:12px 0;overflow:hidden;position:relative;z-index:2}
+.ticker-inner{display:flex;gap:0;width:max-content;animation:tickroll 22s linear infinite}
+.ticker-inner:hover{animation-play-state:paused}
+.ti{padding:0 48px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.ti b{color:white;font-weight:600}
+.ti-dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.3);flex-shrink:0}
+@keyframes tickroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* STATS */
+.stats{background:var(--BG2);border-top:1px solid var(--BDR);border-bottom:1px solid var(--BDR);display:grid;grid-template-columns:repeat(4,1fr)}
+.sc{padding:52px 28px;text-align:center;border-right:1px solid var(--BDR);position:relative;overflow:hidden;transition:background .4s}
+.sc:last-child{border-right:none}
+.sc::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 110%,rgba(75,46,131,.08),transparent 70%);opacity:0;transition:opacity .4s}
+.sc:hover{background:rgba(75,46,131,.02)}
+.sc:hover::before{opacity:1}
+.sn{font-family:var(--SF);font-size:60px;font-weight:300;color:var(--G);line-height:1;display:flex;align-items:baseline;justify-content:center;gap:4px}
+.sn sup{font-size:28px}
+.sl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--TX3);margin-top:10px}
+
+/* SECTION */
+.sec{padding:120px 72px}
+.slabel{display:inline-flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--P);margin-bottom:18px;font-weight:500}
+.slabel::before{content:'';width:24px;height:1px;background:var(--P);opacity:.6}
+.sh{font-family:var(--SF);font-size:clamp(36px,5vw,60px);font-weight:300;line-height:1.1;letter-spacing:-.015em;color:var(--TX)}
+.sh em{font-style:italic;color:var(--P)}
+.ssub{font-size:15px;color:var(--G);line-height:1.8;font-weight:300;margin-top:14px}
+
+/* INTRO */
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:110px;align-items:center;max-width:1280px;margin:0 auto}
+.ip{color:var(--TX2);font-size:15px;line-height:1.85;font-weight:300;margin-bottom:20px}
+
+/* SERVICES */
+.srvhd{text-align:center;max-width:540px;margin:0 auto 84px}
+.srvgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;max-width:1280px;margin:0 auto;background:var(--BDR)}
+.scard{background:var(--BG2);padding:52px 44px;position:relative;overflow:hidden;transition:transform .45s var(--spring),background .4s;cursor:none}
+.scard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--P),var(--GL));transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
+.scard:hover{transform:translateY(-6px) scale(1.01);background:white;z-index:2;box-shadow:0 20px 60px rgba(15,13,26,.07)}
+.scard:hover::after{transform:scaleX(1)}
+.siw{width:52px;height:52px;border:1.5px solid rgba(75,46,131,.16);display:flex;align-items:center;justify-content:center;margin-bottom:26px;transition:background .3s,border-color .3s,transform .4s var(--spring)}
+.scard:hover .siw{background:rgba(75,46,131,.06);border-color:var(--P);transform:rotate(10deg) scale(1.05)}
+.siw svg{width:22px;height:22px;stroke:var(--P);fill:none;stroke-width:1.5}
+.snum{position:absolute;top:34px;right:34px;font-family:var(--SF);font-size:11px;color:rgba(75,46,131,.22);letter-spacing:.06em}
+.sname{font-family:var(--SF);font-size:24px;font-weight:600;margin-bottom:14px;color:var(--TX);transition:color .3s}
+.scard:hover .sname{color:var(--P)}
+.sdesc{font-size:13.5px;color:var(--TX2);line-height:1.8;font-weight:300}
+
+/* PROCESS TIMELINE */
+.ptl{padding:0 72px;max-width:1280px;margin:0 auto}
+.ptl-inner{display:flex;position:relative;margin-top:72px}
+.ptl-inner::before{content:'';position:absolute;top:24px;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,var(--BDR2) 10%,var(--BDR2) 90%,transparent)}
+.ptl-step{flex:1;text-align:center;padding:0 12px;position:relative}
+.ptl-circ{width:48px;height:48px;border:1.5px solid var(--BDR2);border-radius:50%;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;font-family:var(--SF);font-size:16px;color:var(--P);background:var(--BG);position:relative;z-index:1;transition:all .35s var(--spring)}
+.ptl-step:hover .ptl-circ{background:var(--P);color:white;border-color:var(--P);transform:scale(1.12)}
+.ptl-name{font-family:var(--SF);font-size:16px;font-weight:600;margin-bottom:8px;color:var(--TX)}
+.ptl-d{font-size:12px;color:var(--TX3);line-height:1.7}
+
+/* ROI CALCULATOR */
+.roi-wrap{max-width:1000px;margin:0 auto;padding:72px;background:var(--BG2);border:1px solid var(--BDR);position:relative;overflow:hidden}
+.roi-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--P),var(--GL),var(--P))}
+.roi-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.roi-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--TX3);margin-bottom:10px;display:block}
+.roi-slider{width:100%;margin-bottom:32px;-webkit-appearance:none;height:2px;background:var(--BDR2);outline:none;cursor:none}
+.roi-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--P);cursor:none;box-shadow:0 0 0 4px rgba(75,46,131,.12)}
+.roi-slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--P);cursor:none;border:none;box-shadow:0 0 0 4px rgba(75,46,131,.12)}
+.roi-val{font-family:var(--SF);font-size:22px;color:var(--TX);font-weight:300;margin-bottom:4px}
+.roi-result{text-align:center}
+.roi-num{font-family:var(--SF);font-size:72px;font-weight:300;color:var(--P);line-height:1;margin-bottom:8px;transition:transform .3s var(--spring)}
+.roi-sub{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--TX3);margin-bottom:24px}
+.roi-breakdown{display:flex;flex-direction:column;gap:12px}
+.roi-row{display:flex;justify-content:space-between;font-size:13px;padding:10px 16px;background:var(--BG3)}
+.roi-row span:last-child{font-weight:500;color:var(--P)}
+
+/* MARQUEE */
+.mq {
+    padding: 52px 0;
+    border-top: 1px solid var(--BDR);
+    border-bottom: 1px solid var(--BDR);
+    overflow: hidden;
+    background: var(--BG2);
+}
+
+.mqlab {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--G); /* Gold color for prestige */
+    margin-bottom: 36px;
+    font-weight: 600;
+}
+
+.mtrack {
+    display: flex;
+    gap: 40px;
+    width: max-content;
+    animation: roll 28s linear infinite;
+}
+
+.mtrack:hover {
+    animation-play-state: paused;
+}
+
+@keyframes roll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.mlo {
+    width: 180px;
+    height: 64px;
+    border: 1px solid var(--BDR);
+    background: var(--BG2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all .35s var(--out); /* Using your smooth easing */
+    padding: 8px;
+    filter: grayscale(1) opacity(0.5); /* Elite agency look: monochrome and subtle */
+}
+
+/* Ensure images fit perfectly inside your 130x44 boxes */
+.mlo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* HIGH-END INTERACTION */
+.mlo:hover {
+    filter: grayscale(0) opacity(1); /* Reveal true brand color on hover */
+    border-color: var(--G); /* Highlight with Gold border */
+    background: rgba(212, 175, 55, 0.04); /* Very subtle gold glow */
+    transform: translateY(-3px) scale(1.05); /* Engaging lift effect */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+/* .mq{padding:52px 0;border-top:1px solid var(--BDR);border-bottom:1px solid var(--BDR);overflow:hidden;background:var(--BG2)}
+.mqlab{text-align:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--TX3);margin-bottom:36px}
+.mtrack{display:flex;gap:40px;width:max-content;animation:roll 28s linear infinite}
+.mtrack:hover{animation-play-state:paused}
+@keyframes roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mlo{width:130px;height:44px;border:1px solid var(--BDR);background:var(--BG2);display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--TX3);font-weight:500;flex-shrink:0;transition:all .35s}
+.mlo:hover{border-color:rgba(75,46,131,.25);color:var(--P);background:rgba(75,46,131,.03)} */
+
+/* TESTIMONIALS */
+.twrap{max-width:1280px;margin:0 auto}
+.thead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px}
+.tctrls{display:flex;gap:8px}
+.tcb{width:46px;height:46px;border:1.5px solid var(--BDR2);background:transparent;color:var(--TX);font-size:18px;cursor:none;display:flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s,color .3s;overflow:hidden;position:relative}
+.tcb:hover{background:var(--P);border-color:var(--P);color:white}
+.tslider{overflow:hidden}
+.ttrack{display:flex;transition:transform .7s var(--out)}
+.tcard{min-width:100%;display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:center}
+.tquote{font-family:var(--SF);font-size:clamp(22px,2.8vw,32px);font-weight:300;line-height:1.45;color:var(--TX);position:relative;padding-top:28px}
+.tqm{font-family:var(--SF);font-size:100px;color:var(--P);opacity:.1;line-height:0;position:absolute;top:22px;left:-4px}
+.tinfo{padding-left:40px;border-left:2px solid rgba(75,46,131,.1)}
+.tstars{color:var(--GL);letter-spacing:3px;font-size:13px;margin-bottom:16px}
+.tname{font-family:var(--SF);font-size:22px;font-weight:600;color:var(--TX);margin-bottom:4px}
+.trole{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--P);margin-bottom:12px}
+.tco{font-size:13px;color:var(--TX3)}
+.tdots{display:flex;gap:8px;margin-top:34px}
+.tdot{width:5px;height:5px;border-radius:50%;background:var(--BDR2);cursor:none;transition:all .3s}
+.tdot.on{background:var(--P);transform:scale(1.6)}
+
+/* CASE STUDIES */
+.csec{background:var(--BG3)}
+.csgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--BDR);max-width:1280px;margin:0 auto}
+.cscard{background:var(--BG2);padding:44px;cursor:none;position:relative;overflow:hidden;transition:transform .4s var(--spring)}
+.cscard::before{content:'';position:absolute;inset:0;background:var(--P);transform:translateY(101%);transition:transform .55s var(--out);z-index:0}
+.cscard:hover{transform:scale(1.01);z-index:2}
+.cscard:hover::before{transform:translateY(0)}
+.cs-tag{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--P);margin-bottom:14px;position:relative;z-index:1;transition:color .3s}
+.cscard:hover .cs-tag{color:rgba(255,255,255,.6)}
+.cs-title{font-family:var(--SF);font-size:26px;font-weight:300;color:var(--TX);margin-bottom:14px;line-height:1.25;position:relative;z-index:1;transition:color .3s}
+.cscard:hover .cs-title{color:white}
+.cs-stat{font-family:var(--SF);font-size:48px;font-weight:300;color:var(--P);line-height:1;margin-bottom:8px;position:relative;z-index:1;transition:color .3s}
+.cscard:hover .cs-stat{color:rgba(255,255,255,.9)}
+.cs-desc{font-size:13px;color:var(--TX2);line-height:1.7;position:relative;z-index:1;transition:color .3s}
+.cscard:hover .cs-desc{color:rgba(255,255,255,.7)}
+.cs-arr{position:absolute;bottom:36px;right:36px;width:36px;height:36px;border:1px solid var(--BDR2);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--TX3);z-index:1;transition:all .3s}
+.cscard:hover .cs-arr{border-color:rgba(255,255,255,.3);color:white;transform:translate(3px,-3px)}
+
+/* CTA BAND */
+.ctab{margin:0 72px 72px;padding:96px 84px;border:1px solid var(--BDR);position:relative;overflow:hidden;background:var(--BG2)}
+.ctab::before{content:'VENUS';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-family:var(--SF);font-size:240px;font-weight:700;color:rgba(75,46,131,.03);letter-spacing:-10px;pointer-events:none;white-space:nowrap}
+.ctab::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(75,46,131,.025),transparent);animation:shimmer 5s ease-in-out infinite}
+@keyframes shimmer{0%{left:-100%}100%{left:150%}}
+.ctai{display:flex;justify-content:space-between;align-items:center;gap:56px;position:relative;z-index:1}
+.ctah{font-family:var(--SF);font-size:clamp(28px,4vw,50px);font-weight:300;line-height:1.2;color:var(--TX)}
+.ctah em{font-style:italic;color:var(--P)}
+
+/* AI CHAT WIDGET */
+.ai-widget{position:fixed;bottom:32px;right:32px;z-index:9000}
+.ai-toggle{width:56px;height:56px;background:var(--P);border-radius:50%;border:none;cursor:none;display:flex;align-items:center;justify-content:center;transition:transform .35s var(--spring),box-shadow .35s;box-shadow:0 8px 28px rgba(75,46,131,.28)}
+.ai-toggle:hover{transform:scale(1.08);box-shadow:0 12px 40px rgba(75,46,131,.36)}
+.ai-toggle svg{width:22px;height:22px;stroke:white;fill:none;stroke-width:2;transition:transform .35s var(--spring)}
+.ai-toggle.open svg{transform:rotate(90deg)}
+.ai-panel{position:absolute;bottom:70px;right:0;width:340px;background:var(--BG2);border:1px solid var(--BDR);box-shadow:0 24px 80px rgba(15,13,26,.12);opacity:0;transform:translateY(16px) scale(.96);transform-origin:bottom right;transition:all .38s var(--spring);pointer-events:none}
+.ai-panel.open{opacity:1;transform:translateY(0) scale(1);pointer-events:all}
+.ai-head{padding:18px 20px;border-bottom:1px solid var(--BDR);display:flex;align-items:center;gap:12px}
+.ai-ava{width:34px;height:34px;background:var(--P);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--SF);font-size:14px;color:white;flex-shrink:0}
+.ai-name{font-size:13px;font-weight:500;color:var(--TX)}
+.ai-status{font-size:11px;color:var(--TX3);display:flex;align-items:center;gap:5px}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:blink 2s infinite}
+.ai-msgs{height:220px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ai-msgs::-webkit-scrollbar{width:4px}
+.ai-msgs::-webkit-scrollbar-thumb{background:var(--BDR2)}
+.ai-msg{max-width:85%;font-size:13px;line-height:1.55;padding:10px 14px}
+.ai-msg.bot{background:var(--BG3);color:var(--TX);align-self:flex-start}
+.ai-msg.user{background:var(--P);color:white;align-self:flex-end}
+.ai-msg.typing{background:var(--BG3);color:var(--TX3);align-self:flex-start}
+.ai-inp-row{padding:12px;border-top:1px solid var(--BDR);display:flex;gap:8px}
+.ai-inp{flex:1;border:1px solid var(--BDR);background:var(--BG3);padding:9px 12px;font-size:13px;font-family:var(--SS);color:var(--TX);outline:none;transition:border-color .3s;resize:none}
+.ai-inp:focus{border-color:var(--P)}
+.ai-send{width:36px;height:36px;background:var(--P);border:none;cursor:none;display:flex;align-items:center;justify-content:center;color:white;font-size:14px;transition:background .3s}
+.ai-send:hover{background:var(--PD)}
+.ai-chips{padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:6px}
+.ai-chip{font-size:11px;padding:5px 10px;border:1px solid var(--BDR2);color:var(--TX2);background:none;cursor:none;transition:all .25s}
+.ai-chip:hover{border-color:var(--P);color:var(--P);background:rgba(75,46,131,.04)}
+
+/* ABOUT */
+/* ═══ ADVANCED ENHANCED ANIMATIONS ═══ */
+
+/* 1. OUR MISSION VISUAL (Hover Zoom) */
+.avis {
+    overflow: hidden; /* CRITICAL: This clips the image, so it zooms "inside" the box */
+    position: relative;
+    border: 1px solid var(--BDR);
+    transition: box-shadow 0.6s var(--out); /* Smooth shadow appearance */
+}
+
+.avis img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    /* This sets the "resting" state and the length of the animation */
+    transition: transform 0.8s var(--out), filter 0.5s ease;
+    filter: grayscale(0.2); /* Soft professional desaturation starts */
+}
+
+/* THE "ELITE ZOOM" INTERACTION (Mission) */
+.avis:hover img {
+    transform: scale(1.1); /* Subtle, sophisticated 10% zoom in */
+    filter: grayscale(0); /* Reveals full brand color on hover */
+}
+
+.avis:hover {
+    /* Adds depth on hover for high-end reputation */
+    box-shadow: 0 25px 50px rgba(15, 13, 26, 0.05);
+}
+
+/* 2. THE TEAM CARDS (Refined Interaction) */
+.tmcard {
+    cursor: none;
+    position: relative;
+    overflow: hidden; /* Clips the child elements */
+    transition: transform 0.6s var(--out);
+}
+
+.tph {
+    aspect-ratio: .82;
+    background: var(--BG3);
+    border: 1px solid var(--BDR);
+    overflow: hidden; /* Keeps the image zoom contained */
+    position: relative;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tph img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Sets the resting state for the team zoom */
+    transition: transform 0.8s var(--out);
+}
+
+/* THE "PREMIUM ZOOM" INTERACTION (Team) */
+.tmcard:hover .tph img {
+    transform: scale(1.15) translateY(-5px); /* Zooms and lifts slightly */
+}
+
+.tmcard:hover {
+    transform: translateY(-5px); /* Lifts the whole card */
+}
+
+/* (Optional) TheInit fallback will zoom slightly behind the image */
+.tinit {
+    transition: transform 0.8s var(--out);
+}
+.tmcard:hover .tinit {
+    transform: scale(1.08);
+}
+
+.ahero{padding:200px 72px 100px;max-width:1020px}
+.aheroh{font-family:var(--SF);font-size:clamp(48px,7.5vw,90px);font-weight:300;line-height:1.07;color:var(--TX)}
+.aheroh em{color:var(--P);font-style:italic}
+.asplit{display:grid;grid-template-columns:1fr 1fr;gap:96px;padding:100px 72px;max-width:1380px;margin:0 auto;align-items:start}
+.avis{aspect-ratio:.85;background:var(--BG3);border:1px solid var(--BDR);position:relative;overflow:hidden}
+#ac{position:absolute;inset:0;width:100%;height:100%}
+.ayear{position:absolute;bottom:28px;left:28px;z-index:2}
+.ayear .yn{font-family:var(--SF);font-size:52px;font-weight:300;color:var(--P);line-height:1}
+.ayear .yl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--TX3)}
+.atext h2{font-family:var(--SF);font-size:38px;font-weight:300;line-height:1.22;margin-bottom:22px;color:var(--TX)}
+.atext p{color:var(--TX2);font-size:15px;line-height:1.85;font-weight:300;margin-bottom:18px}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;max-width:1280px;margin:0 auto;background:var(--BDR)}
+.vcard{padding:50px 34px;background:var(--BG2);transition:transform .45s var(--spring),background .4s,border-color .4s;cursor:none;position:relative;overflow:hidden}
+.vcard::after{content:'';position:absolute;top:0;left:0;bottom:0;width:0;background:var(--P);transition:width .35s var(--ease)}
+.vcard:hover{transform:translateY(-6px);background:white}
+.vcard:hover::after{width:3px}
+.vnum{font-family:var(--SF);font-size:52px;font-weight:300;color:rgba(75,46,131,.12);line-height:1;margin-bottom:20px}
+.vtit{font-family:var(--SF);font-size:22px;font-weight:600;margin-bottom:12px;color:var(--TX)}
+.vdesc{font-size:13.5px;color:var(--TX2);line-height:1.75;font-weight:300}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px}
+.tmcard{cursor:none;position:relative}
+.tph{aspect-ratio:.82;background:var(--BG3);border:1px solid var(--BDR);overflow:hidden;position:relative;margin-bottom:18px;display:flex;align-items:center;justify-content:center;transition:border-color .35s,background .35s}
+.tph::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(75,46,131,.12),transparent 50%);opacity:0;transition:opacity .4s}
+.tmcard:hover .tph{border-color:rgba(75,46,131,.2);background:rgba(75,46,131,.04)}
+.tmcard:hover .tph::after{opacity:1}
+.tinit{font-family:var(--SF);font-size:54px;font-weight:300;color:rgba(75,46,131,.2);z-index:1;transition:transform .4s var(--spring),color .3s}
+.tmcard:hover .tinit{transform:scale(1.08);color:rgba(75,46,131,.35)}
+.tmname{font-family:var(--SF);font-size:20px;font-weight:600;color:var(--TX)}
+.tmrole{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--P);margin-top:4px}
+.award-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--BDR);margin-top:60px;max-width:900px}
+.award-card{background:var(--BG2);padding:30px 28px;display:flex;align-items:center;gap:18px;transition:background .3s}
+.award-card:hover{background:rgba(75,46,131,.03)}
+.award-icon{width:40px;height:40px;border:1px solid rgba(75,46,131,.14);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.award-name{font-size:13px;font-weight:500;color:var(--TX);margin-bottom:3px}
+.award-year{font-size:11px;color:var(--TX3)}
+
+/* SERVICES PAGE */
+.sphero{padding:200px 72px 80px}
+.sph{font-family:var(--SF);font-size:clamp(54px,8.5vw,106px);font-weight:300;line-height:1.04;max-width:1100px;color:var(--TX)}
+.sph em{color:var(--P);font-style:italic}
+/* .srows{padding:60px 72px;max-width:1380px;margin:0 auto} */
+/* .srow{display:grid;grid-template-columns:70px 1fr 1.1fr 180px;gap:44px;align-items:start;padding:56px 0;border-bottom:1px solid var(--BDR);transition:padding-left .45s var(--out);cursor:none;position:relative}
+.srow::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(75,46,131,.06);transition:width .45s var(--out)}
+.srow::after{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--P);transition:width .35s var(--ease)}
+.srow:hover{padding-left:22px}
+.srow:hover::before{width:100%}
+.srow:hover::after{width:3px} */
+/* ══ SERVICES ALTERNATING SYSTEM ══ */
+/* ══ SERVICES ZIGZAG & BIGGER IMAGES ══ */
+/* Ensure the wrapper hides the parts of the image that grow "outside" the box */
+.srimg-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 11; 
+    overflow: hidden; /* CRITICAL: This acts like a window frame */
+    background: var(--BG3);
+    border-radius: 4px;
+}
+
+/* The resting state of the image */
+.srimg-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    /* transition must be on the image itself */
+    transition: transform 1.5s var(--out), filter 1s ease;
+    transform: scale(1); /* Starting point */
+}
+
+/* THE TRIGGER: When hovering the row, zoom the image */
+.srow:hover .srimg-wrap img {
+    transform: scale(1.12); /* High-end subtle zoom */
+}
+.srows {
+    padding: 100px 72px;
+    max-width: 1500px; /* Increased for wider display */
+    margin: 0 auto;
+}
+
+.srow {
+    display: grid;
+    /* Image area is now 1.3fr (bigger) vs Text area 1fr */
+    grid-template-columns: 80px 1fr 1.3fr 100px;
+    grid-template-areas: "num info img link";
+    gap: 100px; /* Wider gap for more prestige */
+    align-items: center;
+    padding: 140px 0; /* More breathing room */
+    border-bottom: 1px solid var(--BDR);
+}
+
+.srnum{font-family:var(--SF);font-size:13px;color:rgba(75,46,131,.3);padding-top:7px}
+.srname{font-family:var(--SF);font-size:32px;font-weight:300;line-height:1.18;transition:color .3s;color:var(--TX)}
+.srow:hover .srname{color:var(--P)}
+.srtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.srtag{padding:4px 12px;border:1px solid var(--BDR2);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--TX3);transition:all .3s}
+.srow:hover .srtag{border-color:rgba(75,46,131,.2);color:var(--P)}
+.srdesc{color:var(--TX2);font-size:14px;line-height:1.8;font-weight:300;padding-top:7px}
+.srlink{text-align:right;padding-top:7px}
+
+/* CONTACT */
+.cgrid{padding:170px 72px 100px;display:grid;grid-template-columns:1fr 1fr;gap:108px;max-width:1380px;margin:0 auto;align-items:start}
+.ch{font-family:var(--SF);font-size:clamp(44px,6vw,74px);font-weight:300;line-height:1.1;margin-bottom:20px;color:var(--TX)}
+.ch em{color:var(--P);font-style:italic}
+.cp{color:var(--TX2);font-size:15px;line-height:1.8;font-weight:300;margin-bottom:48px}
+.cdet{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.cion{width:44px;height:44px;border:1.5px solid var(--BDR2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--P);transition:background .3s,transform .3s var(--spring),border-color .3s}
+.cdet:hover .cion{background:rgba(75,46,131,.05);transform:rotate(-8deg);border-color:rgba(75,46,131,.3)}
+.cdl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--TX3);margin-bottom:4px}
+.cdv{font-size:15px;color:var(--TX)}
+.fg{margin-bottom:20px;position:relative}
+.fl{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--TX3);margin-bottom:8px;transition:color .3s}
+.fg:focus-within .fl{color:var(--P)}
+.fi{width:100%;padding:14px 18px;background:var(--BG3);border:1px solid var(--BDR);color:var(--TX);font-family:var(--SS);font-size:15px;outline:none;transition:border-color .3s,background .3s;resize:none}
+.fi:focus{border-color:rgba(75,46,131,.35);background:white}
+.fi::placeholder{color:var(--TX3)}
+.fi.ta{height:136px}
+.fline{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--P);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--out)}
+.fg:focus-within .fline{transform:scaleX(1)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--BDR);padding:84px 72px 42px;background:var(--TX)}
+.fg2{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+.fbp{color:rgba(250,250,248,.35);font-size:14px;line-height:1.8;font-weight:300;margin-top:18px;max-width:280px}
+.fh{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,250,248,.28);margin-bottom:20px}
+.ful{list-style:none}
+.ful li{margin-bottom:10px}
+.ful a{color:rgba(250,250,248,.45);text-decoration:none;font-size:14px;font-weight:300;transition:color .3s;cursor:none}
+.ful a:hover{color:var(--GL)}
+.fbot{display:flex;justify-content:space-between;align-items:center;padding-top:30px;border-top:1px solid rgba(250,250,248,.06)}
+.fcopy{font-size:11px;color:rgba(250,250,248,.22);letter-spacing:.05em}
+.fsoc{display:flex;gap:10px}
+.fsoc a{width:36px;height:36px;border:1px solid rgba(250,250,248,.1);display:flex;align-items:center;justify-content:center;color:rgba(250,250,248,.35);font-size:12px;text-decoration:none;transition:all .3s;cursor:none}
+.fsoc a:hover{border-color:var(--GL);color:var(--GL);transform:translateY(-3px)}
+.fnlogo .nname b{color:white}
+.fnlogo .nname small{color:var(--GL)}
+
+/* PROGRESS BARS */
+.prog-bar{height:3px;background:var(--BDR);position:relative;overflow:hidden;margin-bottom:28px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--P),var(--GL));transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--out)}
+.prog-fill.in{transform:scaleX(1)}
+.prog-label{display:flex;justify-content:space-between;font-size:12px;color:var(--TX2);margin-bottom:8px}
+
+/* MOBILE */
+@media(max-width:960px){
+  nav{padding:20px 22px}nav.scrolled{padding:13px 22px}
+  .nlinks,.ncta{display:none}
+  .sec{padding:80px 22px}
+  .igrid,.asplit,.tcard,.cgrid{grid-template-columns:1fr;gap:44px}
+  .srvgrid,.vgrid,.csgrid{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:repeat(2,1fr)}
+  .ptl-inner{flex-direction:column;gap:28px}.ptl-inner::before{display:none}
+  .srow{grid-template-columns:40px 1fr}.srdesc,.srlink,.srtags{display:none}
+  .fg2{grid-template-columns:1fr 1fr;gap:38px}
+  .ctab,.mapph{margin:0 22px 22px}.ctab{padding:56px 28px}
+  .ctai{flex-direction:column;gap:28px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .ahero,.sphero{padding:140px 22px 80px}
+  .srows,.procwrap,.ptl{padding:22px}
+  .cgrid{padding:140px 22px 80px}
+  .roi-grid{grid-template-columns:1fr}
+  .roi-wrap{padding:36px 22px}
+  .ai-panel{width:300px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="LDR">
+  <div class="ld-logo"><em>Venus</em> Communication</div>
+  <div class="ld-ring">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="40" cy="40" r="35" stroke="#E8E4F0" stroke-width="1.5"/>
+      <circle cx="40" cy="40" r="35" stroke="#4B2E83" stroke-width="1.5" stroke-dasharray="220" stroke-dashoffset="220" stroke-linecap="round" id="LRING"/>
+    </svg>
+    <div class="ld-ring-inner" id="LP">0%</div>
+  </div>
+  <div class="ld-bar-w"><div class="ld-bar" id="LB"></div></div>
+</div>
+
+<!-- CURSOR -->
+<div id="CW"><div id="CR"></div><div id="CD"></div></div>
+
+<!-- NAV -->
+<nav id="NAV">
+  <a class="nlogo" href="#" onclick="gP('home');return false">
+    <svg class="nemblem" width="38" height="38" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="20" r="19" stroke="#B8960C" stroke-width="1.2"/>
+      <circle cx="20" cy="20" r="12" stroke="#B8960C" stroke-width=".5" opacity=".3"/>
+      <path d="M20 5 L27 20 L20 35 L13 20 Z" stroke="#B8960C" stroke-width="1.2" fill="none"/>
+      <circle cx="20" cy="20" r="2.5" fill="#B8960C" opacity=".8"/>
+      <circle cx="20" cy="20" r="6" stroke="#B8960C" stroke-width=".5" opacity=".4" stroke-dasharray="2 4"/>
+    </svg>
+    <div class="nname"><b>Venus Communication</b><small>Premium Agency</small></div>
+  </a>
+  <ul class="nlinks">
+    <li><a href="#" id="nl-home" class="on" onclick="gP('home');return false">Home</a></li>
+    <li><a href="#" id="nl-about" onclick="gP('about');return false">About</a></li>
+    <li><a href="#" id="nl-services" onclick="gP('services');return false">Services</a></li>
+    <li><a href="#" id="nl-contact" onclick="gP('contact');return false">Contact</a></li>
+  </ul>
+  <a class="ncta" href="#" onclick="gP('contact');return false"><span>Book Consultation</span></a>
+</nav>
+
+<!-- AI CHAT WIDGET -->
+<div class="ai-widget">
+  <div class="ai-panel" id="AIP">
+    <div class="ai-head">
+      <div class="ai-ava">V</div>
+      <div>
+        <div class="ai-name">Venus AI Assistant</div>
+        <div class="ai-status"><div class="ai-dot"></div>Online — ready to help</div>
+      </div>
+    </div>
+    <div class="ai-msgs" id="AIMS">
+      <div class="ai-msg bot">Hi! I'm your Venus AI assistant. How can I help you elevate your brand today?</div>
+    </div>
+    <div class="ai-chips" id="AICHIPS">
+      <button class="ai-chip" onclick="aiChip('Tell me about your services')">Our Services</button>
+      <button class="ai-chip" onclick="aiChip('How do I get started?')">Get Started</button>
+      <button class="ai-chip" onclick="aiChip('What makes Venus different?')">Why Venus?</button>
+    </div>
+    <div class="ai-inp-row">
+      <input class="ai-inp" id="AIINP" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')aiSend()">
+      <button class="ai-send" onclick="aiSend()">→</button>
+    </div>
+  </div>
+  <button class="ai-toggle" id="AITOG" onclick="toggleAI()">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+</div>
+
+<!-- ══ HOME ══ -->
+<div class="page active" id="pg-home">
+
+  <!-- LIVE TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <div class="ti"><div class="ti-dot"></div>Brand Strategy<b> · Strategic Communications</b></div>
+      <div class="ti"><div class="ti-dot"></div>150+ Brands Elevated<b> · Since 2013</b></div>
+      <div class="ti"><div class="ti-dot"></div>98% Client Retention<b> · Proven Results</b></div>
+      <div class="ti"><div class="ti-dot"></div>Digital Marketing<b> · Creative Direction</b></div>
+      <div class="ti"><div class="ti-dot"></div>Vancouver · Toronto · Montreal<b> · North America</b></div>
+      <div class="ti"><div class="ti-dot"></div>Brand Strategy<b> · Strategic Communications</b></div>
+      <div class="ti"><div class="ti-dot"></div>150+ Brands Elevated<b> · Since 2013</b></div>
+      <div class="ti"><div class="ti-dot"></div>98% Client Retention<b> · Proven Results</b></div>
+      <div class="ti"><div class="ti-dot"></div>Digital Marketing<b> · Creative Direction</b></div>
+      <div class="ti"><div class="ti-dot"></div>Vancouver · Toronto · Montreal<b> · North America</b></div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <canvas id="hc"></canvas>
+    <div class="hero-gradient"></div>
+    <div class="hero-grid-lines"></div>
+    <div class="hfloat hf1"></div>
+    <div class="hfloat hf2"></div>
+    <div class="hfloat hf3"></div>
+    <div class="hfloat hf4"></div>
+    <div class="hero-content">
+      <!-- <div class="badge"><div class="bdot"></div><span>Premium Communication Agency</span><div class="bdot"></div></div> -->
+      <h1 class="htitle" id="HT"></h1>
+      <p class="hsub">Transforming ambitious visions into powerful brand narratives that captivate audiences and drive measurable, lasting growth.</p>
+      <div class="hbtns">
+        <a class="bG" href="#" onclick="gP('contact');return false"><span>Get Started</span><span>→</span></a>
+        <a class="bO" href="#" onclick="gP('services');return false">Explore Services</a>
+      </div>
+    </div>
+    <div class="scrollcue"><span>Scroll</span><div class="sneedle"></div></div>
+  </section>
+
+  <div class="stats">
+    <div class="sc rv"><div class="sn"><span class="cu" data-t="150">0</span><sup>+</sup></div><div class="sl">Brands Elevated</div></div>
+    <div class="sc rv" style="transition-delay:.1s"><div class="sn"><span class="cu" data-t="12">0</span><sup>+</sup></div><div class="sl">Years Excellence</div></div>
+    <div class="sc rv" style="transition-delay:.2s"><div class="sn"><span class="cu" data-t="98">0</span><sup>%</sup></div><div class="sl">Client Retention</div></div>
+    <div class="sc rv" style="transition-delay:.3s"><div class="sn"><span class="cu" data-t="40">0</span><sup>M+</sup></div><div class="sl">Audience Reached</div></div>
+  </div>
+
+  <section class="sec" style="background:var(--BG2)">
+    <div class="igrid">
+      <div class="rvL">
+        <div class="slabel">Who We Are</div>
+        <h2 class="sh">A premium agency built on <em>bold strategy</em> and creative mastery</h2>
+        <div style="margin-top:40px">
+          <div class="prog-label"><span>Brand Strategy</span><span>96%</span></div>
+          <div class="prog-bar"><div class="prog-fill" style="transform:scaleX(.96)" data-w=".96"></div></div>
+          <div class="prog-label"><span>Digital Marketing</span><span>94%</span></div>
+          <div class="prog-bar"><div class="prog-fill" style="transform:scaleX(.94)" data-w=".94"></div></div>
+          <div class="prog-label"><span>Creative Direction</span><span>98%</span></div>
+          <div class="prog-bar"><div class="prog-fill" style="transform:scaleX(.98)" data-w=".98"></div></div>
+          <div class="prog-label"><span>PR & Communications</span><span>92%</span></div>
+          <div class="prog-bar"><div class="prog-fill" style="transform:scaleX(.92)" data-w=".92"></div></div>
+        </div>
+      </div>
+      <div class="rvR">
+        <p class="ip">Venus Communication is where strategy meets artistry. We partner with forward-thinking businesses to craft compelling brand identities, launch powerful campaigns, and engineer communications that convert audiences into loyal communities.</p>
+        <p class="ip">From emerging startups to established enterprises, we bring the same level of precision, passion, and proven methodology to every engagement.</p>
+        <a class="tlink" href="#" onclick="gP('about');return false">Discover Our Story →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--BG3)">
+    <div class="srvhd rv"><div class="slabel" style="justify-content:center">What We Do</div><h2 class="sh" style="text-align:center">Comprehensive solutions for <em>modern brands</em></h2></div>
+    <div class="srvgrid">
+      <div class="scard rv" style="transition-delay:.04s"><div class="snum">01</div><div class="siw"><svg viewBox="0 0 24 24"><polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="8.5" x2="22" y2="8.5"/></svg></div><div class="sname">Brand Strategy</div><p class="sdesc">Deep-dive positioning that defines your brand's unique space in the market and gives you an unshakeable competitive edge.</p></div>
+      <div class="scard rv" style="transition-delay:.09s"><div class="snum">02</div><div class="siw"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2 a 10 10 0 0 1 0 20"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div><div class="sname">Digital Marketing</div><p class="sdesc">Data-driven campaigns across all digital channels — paid, organic, social — engineered for performance and measurable ROI.</p></div>
+      <div class="scard rv" style="transition-delay:.14s"><div class="snum">03</div><div class="siw"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><div class="sname">Creative Direction</div><p class="sdesc">Visual identities, campaigns, and content ecosystems that make your brand impossible to ignore and easy to love.</p></div>
+      <div class="scard rv" style="transition-delay:.19s"><div class="snum">04</div><div class="siw"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="sname">PR & Communications</div><p class="sdesc">Strategic media relations, crisis management, and narrative building that shape perception and build lasting credibility.</p></div>
+      <div class="scard rv" style="transition-delay:.24s"><div class="snum">05</div><div class="siw"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><div class="sname">Growth Advertising</div><p class="sdesc">Performance-first advertising across Meta, Google, programmatic and beyond, optimized for your bottom line.</p></div>
+      <div class="scard rv" style="transition-delay:.29s"><div class="snum">06</div><div class="siw"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="sname">Content & SEO</div><p class="sdesc">Authority-building content programs and search optimization that compound over time to drive qualified organic traffic.</p></div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section class="sec csec">
+    <div class="rv" style="text-align:center;max-width:500px;margin:0 auto 72px"><div class="slabel" style="justify-content:center">Results</div><h2 class="sh" style="text-align:center">Work that speaks <em>louder</em> than words</h2></div>
+    <div class="csgrid">
+      <div class="cscard rv" style="transition-delay:.05s">
+        <div class="cs-tag">Brand Strategy · SaaS</div>
+        <div class="cs-title">NovaCorp Global Rebrand</div>
+        <div class="cs-stat">+312%</div>
+        <div class="cs-desc">Qualified lead increase in six months after full brand repositioning and go-to-market overhaul.</div>
+        <div class="cs-arr">→</div>
+      </div>
+      <div class="cscard rv" style="transition-delay:.1s">
+        <div class="cs-tag">Digital Marketing · Finance</div>
+        <div class="cs-title">Stratos Ventures Digital Launch</div>
+        <div class="cs-stat">$2.4M</div>
+        <div class="cs-desc">Earned media value generated from integrated PR and digital campaign in first quarter.</div>
+        <div class="cs-arr">→</div>
+      </div>
+      <div class="cscard rv" style="transition-delay:.15s">
+        <div class="cs-tag">Creative Direction · Health</div>
+        <div class="cs-title">Luminary Health Campaign</div>
+        <div class="cs-stat">4.8×</div>
+        <div class="cs-desc">Return on ad spend achieved through precision targeting and optimized creative iteration.</div>
+        <div class="cs-arr">→</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI CALCULATOR -->
+  <section class="sec" style="background:var(--BG2)">
+    <div class="rv" style="text-align:center;max-width:500px;margin:0 auto 64px"><div class="slabel" style="justify-content:center">ROI Calculator</div><h2 class="sh" style="text-align:center">Estimate your <em>return</em> on investment</h2><p class="ssub" style="margin-top:10px">See the potential impact a strategic communication partnership can have on your business.</p></div>
+    <div class="roi-wrap rv">
+      <div class="roi-wrap-inner" style="position:relative;z-index:1">
+        <div class="roi-grid">
+          <div>
+            <label class="roi-label">Monthly Marketing Budget</label>
+            <div class="roi-val" id="RV1">$10,000</div>
+            <input class="roi-slider" type="range" min="2000" max="100000" step="500" value="10000" id="RS1" oninput="calcROI()">
+            <label class="roi-label" style="margin-top:8px">Current Monthly Revenue</label>
+            <div class="roi-val" id="RV2">$50,000</div>
+            <input class="roi-slider" type="range" min="10000" max="2000000" step="5000" value="50000" id="RS2" oninput="calcROI()">
+            <label class="roi-label" style="margin-top:8px">Industry</label>
+            <select class="fi" id="RIND" onchange="calcROI()" style="padding:12px 16px;font-size:13px;cursor:none;background:var(--BG3)">
+              <option value="2.8">Technology / SaaS</option>
+              <option value="2.2">E-commerce / Retail</option>
+              <option value="3.1">Professional Services</option>
+              <option value="2.5">Healthcare / Wellness</option>
+              <option value="2.0">Finance / Insurance</option>
+            </select>
+          </div>
+          <div class="roi-result">
+            <div class="roi-num" id="RNUM">$168K</div>
+            <div class="roi-sub">Projected Annual Revenue Uplift</div>
+            <div class="roi-breakdown">
+              <div class="roi-row"><span>Brand awareness lift</span><span id="RB1">+35%</span></div>
+              <div class="roi-row"><span>Lead quality improvement</span><span id="RB2">+48%</span></div>
+              <div class="roi-row"><span>Conversion rate increase</span><span id="RB3">+22%</span></div>
+              <div class="roi-row"><span>Estimated ROI multiple</span><span id="RB4">2.8×</span></div>
+            </div>
+            <a class="bG" href="#" onclick="gP('contact');return false" style="margin-top:24px;width:100%;justify-content:center"><span>Get Your Free Audit</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mq rv">
+    <div class="mqlab">Trusted by industry leaders worldwide</div>
+    <div class="mtrack"><div class="mlo"><img src="img/1218.1405279341.png" alt="Axiom"></div><div class="mlo"><img src="img/CNBC_TV18-1.jpg" alt="Prism"></div><div class="mlo"><img src="img/1218.1405279341.png" alt="Elevate Co"></div><div class="mlo"><img src="img/1218.1405279341.png" alt="Meridian"></div><div class="mlo"><img src="img/1218.1405279341.png" alt="Vantage"></div><div class="mlo"><img src="img/images.jpg" alt="Solaris"></div><div class="mlo"><img src="img/1218.1405279341.png" alt="Apex"></div><div class="mlo"><img src="img/Visa-Logo.png" alt="Horizon"></div><div class="mlo"><img src="img/Jet-Airways-Logo-1993.png" alt="Axiom"></div><div class="mlo"><img src="img/1218.1405279341.png" alt="Axiom"></div><div class="mlo"><img src="img/CNBC_TV18-1.jpg" alt="Prism"></div><div class="mlo"><img src="img/1218.1405279341.png" alt="Elevate Co"></div><div class="mlo"><img src="img/1218.1405279341.png" alt="Meridian"></div><div class="mlo"><img src="img/1218.1405279341.png" alt="Vantage"></div><div class="mlo"><img src="img/images.jpg" alt="Solaris"></div><div class="mlo"><img src="img/1218.1405279341.png" alt="Apex"></div><div class="mlo"><img src="img/Visa-Logo.png" alt="Horizon"></div><div class="mlo"><img src="img/Jet-Airways-Logo-1993.png" alt="Axiom"></div></div>
+</div>
+  <section class="sec" style="background:var(--BG2)">
+    <div class="twrap">
+      <div class="thead rv">
+        <div><div class="slabel">Client Stories</div><h2 class="sh">What our clients say</h2></div>
+        <div class="tctrls"><button class="tcb" onclick="mvT(-1)">←</button><button class="tcb" onclick="mvT(1)">→</button></div>
+      </div>
+      <div class="tslider rv"><div class="ttrack" id="TT">
+        <div class="tcard"><div><div class="tqm">"</div><div class="tquote">Venus Communication completely transformed how our market perceives us. Their strategic precision and creative boldness delivered results we didn't think possible in just six months.</div></div><div class="tinfo"><div class="tstars">★★★★★</div><div class="tname">Alexandra Chen</div><div class="trole">CEO · NovaCorp Inc</div><div class="tco">Series B SaaS Platform, Vancouver</div></div></div>
+        <div class="tcard"><div><div class="tqm">"</div><div class="tquote">Working with Venus felt like having an elite brand team embedded within our company. Their attention to detail and commitment to results is unmatched in the industry.</div></div><div class="tinfo"><div class="tstars">★★★★★</div><div class="tname">Marcus Wright</div><div class="trole">Founder · Stratos Ventures</div><div class="tco">Global Investment Group, Toronto</div></div></div>
+        <div class="tcard"><div><div class="tqm">"</div><div class="tquote">The brand identity and digital strategy Venus created gave us the credibility to close our largest enterprise deals. A genuinely world-class agency.</div></div><div class="tinfo"><div class="tstars">★★★★★</div><div class="tname">Sofia Reyes</div><div class="trole">CMO · Luminary Health</div><div class="tco">Health-tech Scale-up, Montreal</div></div></div>
+      </div></div>
+      <div class="tdots rv" id="TD"><div class="tdot on" onclick="goT(0)"></div><div class="tdot" onclick="goT(1)"></div><div class="tdot" onclick="goT(2)"></div></div>
+    </div>
+  </section>
+
+  <div class="ctab rv">
+    <div class="ctai">
+      <h2 class="ctah">Ready to <em>elevate</em> your brand<br>to extraordinary heights?</h2>
+      <div style="display:flex;gap:14px;flex-shrink:0;flex-wrap:wrap">
+        <a class="bG" href="#" onclick="gP('contact');return false"><span>Book a Consultation</span></a>
+        <a class="bO" href="#" onclick="gP('services');return false">View Services</a>
+      </div>
+    </div>
+  </div>
+
+  <footer><div class="fg2">
+    <div><a class="nlogo fnlogo" href="#" onclick="gP('home');return false"><svg class="nemblem" width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="#D4AF37" stroke-width="1.2"/><path d="M20 5 L27 20 L20 35 L13 20 Z" stroke="#D4AF37" stroke-width="1.2" fill="none"/><circle cx="20" cy="20" r="2.5" fill="#D4AF37" opacity=".85"/></svg><div class="nname"><b>Venus Communication</b><small>Premium Agency</small></div></a><p class="fbp">Premium marketing and strategic communication for brands that refuse to be ordinary.</p></div>
+    <div><div class="fh">Navigate</div><ul class="ful"><li><a href="#" onclick="gP('home');return false">Home</a></li><li><a href="#" onclick="gP('about');return false">About</a></li><li><a href="#" onclick="gP('services');return false">Services</a></li><li><a href="#" onclick="gP('contact');return false">Contact</a></li></ul></div>
+    <div><div class="fh">Services</div><ul class="ful"><li><a href="#">Brand Strategy</a></li><li><a href="#">Digital Marketing</a></li><li><a href="#">Creative Direction</a></li><li><a href="#">PR & Comms</a></li></ul></div>
+    <div><div class="fh">Contact</div><ul class="ful"><li><a href="#">hello@venuscommunication.com</a></li><li><a href="#">+1 604 123 4567</a></li><li><a href="#">Vancouver, BC</a></li></ul></div>
+  </div><div class="fbot"><span class="fcopy">© 2025 Venus Communication. All rights reserved.</span><div class="fsoc"><a href="#">in</a><a href="#">ig</a><a href="#">𝕏</a><a href="#">fb</a></div></div></footer>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<div class="page" id="pg-about">
+  <div class="ticker"><div class="ticker-inner"><div class="ti"><div class="ti-dot"></div>Our Story<b> · Founded 2013</b></div><div class="ti"><div class="ti-dot"></div>Elena Park<b> · Founder & CEO</b></div><div class="ti"><div class="ti-dot"></div>150+ Brand Partnerships<b> · Across North America</b></div><div class="ti"><div class="ti-dot"></div>Our Story<b> · Founded 2013</b></div><div class="ti"><div class="ti-dot"></div>Elena Park<b> · Founder & CEO</b></div><div class="ti"><div class="ti-dot"></div>150+ Brand Partnerships<b> · Across North America</b></div></div></div>
+  <div class="ahero"><div class="slabel rv">Our Story</div><h1 class="aheroh rv">We are architects of<br><em>unforgettable</em> brands</h1></div>
+  <div class="asplit">
+    <!-- <div class="rvL avis"><canvas id="ac"></canvas><div class="ayear"><div class="yn">2013</div><div class="yl">Founded</div></div></div> -->
+     <div class="rvL avis">
+   <img src="img/building.jpg" style="width:100%; height:100%; object-fit:cover; display:block;">
+   <div class="ayear"><div class="yn">2013</div><div class="yl">Founded</div></div>
+</div>
+    <div class="atext rvR"><div class="slabel">Our Mission</div><h2>Born from a belief that every brand has an extraordinary story worth telling</h2><p>Venus Communication was founded in 2013 with a singular conviction: that great communication is the ultimate competitive advantage. We saw too many brilliant companies fail to connect with their audiences — not because their products weren't exceptional, but because their story wasn't told with the power it deserved.</p><p>Over the past decade, we've evolved into a full-service strategic communication powerhouse, partnering with over 150 brands across North America and beyond.</p><p>Today, Venus stands as one of the most trusted names in premium brand communication — a reputation earned through results, relationships, and relentless dedication to our clients' success.</p></div>
+  </div>
+  <section class="sec" style="background:var(--BG3)">
+    <div class="rv" style="text-align:center;max-width:460px;margin:0 auto 56px"><div class="slabel" style="justify-content:center">Our Values</div><h2 class="sh" style="text-align:center">Principles that guide <em>everything</em></h2></div>
+    <div class="vgrid">
+      <div class="vcard rv" style="transition-delay:.05s"><div class="vnum">01</div><div class="vtit">Strategic Clarity</div><p class="vdesc">Every decision anchored in data, insight, and a deep understanding of your market and audience.</p></div>
+      <div class="vcard rv" style="transition-delay:.1s"><div class="vnum">02</div><div class="vtit">Creative Courage</div><p class="vdesc">We champion bold ideas and brave creative choices that make brands truly stand apart.</p></div>
+      <div class="vcard rv" style="transition-delay:.15s"><div class="vnum">03</div><div class="vtit">Relentless Excellence</div><p class="vdesc">Good enough is never our standard. We obsess over every detail until the work is exceptional.</p></div>
+      <div class="vcard rv" style="transition-delay:.2s"><div class="vnum">04</div><div class="vtit">Transparent Partnership</div><p class="vdesc">We operate as an extension of your team — open, honest, and wholly invested in your success.</p></div>
+    </div>
+  </section>
+  <section class="sec" style="background:var(--BG2)">
+    <div class="rv" style="text-align:center;max-width:460px;margin:0 auto"><div class="slabel" style="justify-content:center">Recognition</div><h2 class="sh" style="text-align:center">Trusted, awarded &amp; <em>celebrated</em></h2></div>
+    <div class="award-grid rv" style="margin:0 auto;max-width:900px">
+      <div class="award-card"><div class="award-icon">🏆</div><div><div class="award-name">Agency of the Year</div><div class="award-year">Marketing Week · 2024</div></div></div>
+      <div class="award-card"><div class="award-icon">⭐</div><div><div class="award-name">Top 50 Canadian Agencies</div><div class="award-year">Strategy Magazine · 2023</div></div></div>
+      <div class="award-card"><div class="award-icon">🎖</div><div><div class="award-name">Best Brand Campaign</div><div class="award-year">Cannes Lions · 2023</div></div></div>
+      <div class="award-card"><div class="award-icon">📈</div><div><div class="award-name">Fastest Growing Agency</div><div class="award-year">Globe & Mail · 2022</div></div></div>
+      <div class="award-card"><div class="award-icon">🌟</div><div><div class="award-name">Excellence in Digital</div><div class="award-year">IAB Canada · 2022</div></div></div>
+      <div class="award-card"><div class="award-icon">💡</div><div><div class="award-name">Most Innovative Agency</div><div class="award-year">BC Business · 2021</div></div></div>
+    </div>
+  </section>
+  <section class="sec" style="background:var(--BG3)">
+    <div class="rv" style="text-align:center;max-width:460px;margin:0 auto"><div class="slabel" style="justify-content:center">The Team</div><h2 class="sh" style="text-align:center">Strategists, creatives &amp;<br><em>growth engineers</em></h2></div>
+    <div class="tgrid">
+      <div class="tmcard rv" style="transition-delay:.05s"><div class="tph"><img src="img/ceo.avif" style="width:100%; height:100%; object-fit:cover;"></div><div class="tmname">Elena Park</div><div class="tmrole">Founder & CEO</div></div>
+      <div class="tmcard rv" style="transition-delay:.1s"><div class="tph"><img src="img/person.jpg" style="width:100%; height:100%; object-fit:cover;"></div><div class="tmname">James Monroe</div><div class="tmrole">Chief Strategy Officer</div></div>
+      <div class="tmcard rv" style="transition-delay:.15s"><div class="tph"><img src="img/ceo.avif" style="width:100%; height:100%; object-fit:cover;"></div><div class="tmname">Sara Kim</div><div class="tmrole">Creative Director</div></div>
+      <div class="tmcard rv" style="transition-delay:.2s"><div class="tph"><img src="img/p2.jpg" style="width:100%; height:100%; object-fit:cover;"></div><div class="tmname">David Lau</div><div class="tmrole">Head of Digital</div></div>
+    </div>
+  </section>
+  <div class="ctab rv" style="margin-bottom:0"><div class="ctai"><h2 class="ctah">Let's build something <em>extraordinary</em> together</h2><a class="bG" href="#" onclick="gP('contact');return false"><span>Start a Conversation</span></a></div></div>
+  <footer><div class="fg2"><div><a class="nlogo fnlogo" href="#" onclick="gP('home');return false"><svg class="nemblem" width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="#D4AF37" stroke-width="1.2"/><path d="M20 5 L27 20 L20 35 L13 20 Z" stroke="#D4AF37" stroke-width="1.2" fill="none"/><circle cx="20" cy="20" r="2.5" fill="#D4AF37" opacity=".85"/></svg><div class="nname"><b>Venus Communication</b><small>Premium Agency</small></div></a><p class="fbp">Premium marketing and strategic communication for brands that refuse to be ordinary.</p></div><div><div class="fh">Navigate</div><ul class="ful"><li><a href="#" onclick="gP('home');return false">Home</a></li><li><a href="#" onclick="gP('about');return false">About</a></li><li><a href="#" onclick="gP('services');return false">Services</a></li><li><a href="#" onclick="gP('contact');return false">Contact</a></li></ul></div><div><div class="fh">Services</div><ul class="ful"><li><a href="#">Brand Strategy</a></li><li><a href="#">Digital Marketing</a></li><li><a href="#">Creative Direction</a></li><li><a href="#">PR & Comms</a></li></ul></div><div><div class="fh">Contact</div><ul class="ful"><li><a href="#">hello@venuscommunication.com</a></li><li><a href="#">+1 604 123 4567</a></li><li><a href="#">Vancouver, BC</a></li></ul></div></div><div class="fbot"><span class="fcopy">© 2025 Venus Communication. All rights reserved.</span><div class="fsoc"><a href="#">in</a><a href="#">ig</a><a href="#">𝕏</a><a href="#">fb</a></div></div></footer>
+</div>
+
+<!-- ══ SERVICES ══ -->
+<div class="page" id="pg-services">
+  <div class="ticker"><div class="ticker-inner"><div class="ti"><div class="ti-dot"></div>Brand Strategy & Identity<b> · Full-Service Agency</b></div><div class="ti"><div class="ti-dot"></div>Performance Advertising<b> · Proven ROI</b></div><div class="ti"><div class="ti-dot"></div>Creative Direction<b> · Award-Winning Work</b></div><div class="ti"><div class="ti-dot"></div>Brand Strategy & Identity<b> · Full-Service Agency</b></div><div class="ti"><div class="ti-dot"></div>Performance Advertising<b> · Proven ROI</b></div><div class="ti"><div class="ti-dot"></div>Creative Direction<b> · Award-Winning Work</b></div></div></div>
+  <section class="sphero"><div class="slabel rv">Our Services</div><h1 class="sph rv">Strategic solutions<br>that <em>move</em> markets</h1></section>
+  <!-- <div class="srows">
+    <div class="srow rv"><div class="srnum">01</div><div><div class="srname">Brand Strategy & Identity</div><div class="srtags"><span class="srtag">Positioning</span><span class="srtag">Visual Identity</span><span class="srtag">Messaging</span></div></div><div class="srdesc">Comprehensive brand positioning, visual identity systems, messaging architecture, and brand guidelines that give your company a distinctive, ownable market presence.</div><div class="srlink"><a class="tlink" href="#" onclick="gP('contact');return false">Enquire →</a></div></div>
+    <div class="srow rv" style="transition-delay:.05s"><div class="srnum">02</div><div><div class="srname">Digital Marketing</div><div class="srtags"><span class="srtag">SEO/SEM</span><span class="srtag">Social Media</span><span class="srtag">Email</span></div></div><div class="srdesc">Full-funnel digital campaigns across SEO, SEM, social media, email, and content — all optimised to drive acquisition, retention, and sustainable revenue growth.</div><div class="srlink"><a class="tlink" href="#" onclick="gP('contact');return false">Enquire →</a></div></div>
+    <div class="srow rv" style="transition-delay:.1s"><div class="srnum">03</div><div><div class="srname">Creative Direction</div><div class="srtags"><span class="srtag">Art Direction</span><span class="srtag">Copywriting</span><span class="srtag">Video</span></div></div><div class="srdesc">Campaign concepting, art direction, copywriting, video production, and design systems that make your brand visually unmistakable and emotionally compelling.</div><div class="srlink"><a class="tlink" href="#" onclick="gP('contact');return false">Enquire →</a></div></div>
+    <div class="srow rv" style="transition-delay:.15s"><div class="srnum">04</div><div><div class="srname">PR & Communications</div><div class="srtags"><span class="srtag">Media Relations</span><span class="srtag">Thought Leadership</span><span class="srtag">Crisis</span></div></div><div class="srdesc">Strategic media relations, thought leadership, executive positioning, crisis communications, and brand reputation management across earned and owned channels.</div><div class="srlink"><a class="tlink" href="#" onclick="gP('contact');return false">Enquire →</a></div></div>
+    <div class="srow rv" style="transition-delay:.2s"><div class="srnum">05</div><div><div class="srname">Performance Advertising</div><div class="srtags"><span class="srtag">Paid Social</span><span class="srtag">Google Ads</span><span class="srtag">Programmatic</span></div></div><div class="srdesc">Precision-targeted paid campaigns on Meta, Google, programmatic, and connected TV — built around cost-efficiency, conversion, and continuous optimisation.</div><div class="srlink"><a class="tlink" href="#" onclick="gP('contact');return false">Enquire →</a></div></div>
+    <div class="srow rv" style="transition-delay:.25s"><div class="srnum">06</div><div><div class="srname">Growth Strategy & Consulting</div><div class="srtags"><span class="srtag">Market Analysis</span><span class="srtag">Go-to-Market</span><span class="srtag">Advisory</span></div></div><div class="srdesc">Market analysis, growth roadmaps, go-to-market planning, and strategic advisory that equips leadership teams to make informed, high-impact decisions.</div><div class="srlink"><a class="tlink" href="#" onclick="gP('contact');return false">Enquire →</a></div></div>
+  </div> -->
+<div class="srows">
+    <div class="srow rv">
+        <div class="srnum">01</div>
+        <div class="sr-text-area rv-info">
+            <div class="srname">Brand Strategy & Identity</div>
+            <div class="srtags"><span class="srtag">Positioning</span><span class="srtag">Visual Identity</span></div>
+            <p class="srdesc">Comprehensive brand positioning and visual identity systems that give your company a distinctive market presence.</p>
+            <div class="srlink"><a class="tlink" href="#" onclick="gP('contact');return false">Enquire →</a></div>
+        </div>
+        <div class="sr-img-area rv-visual">
+            <div class="srimg-wrap"><img src="img/ser1.webp" alt="Brand Strategy"></div>
+        </div>
+    </div>
+
+    <div class="srow rv">
+       <div class="srnum">02</div>
+      <div class="sr-img-area rv-visual">
+            <div class="srimg-wrap"><img src="img/ser2.webp" alt="Digital Marketing"></div>
+        </div>
+        <div class="sr-text-area rv-info">
+            <div class="srname">Digital Marketing</div>
+            <div class="srtags"><span class="srtag">SEO/SEM</span><span class="srtag">Social Media</span></div>
+            <p class="srdesc">Data-driven campaigns engineered for performance and measurable ROI across all digital channels.</p>
+            <div class="srlink"><a class="tlink" href="#" onclick="gP('contact');return false">Enquire →</a></div>
+        </div>
+    </div>
+
+    <div class="srow rv">
+        <div class="srnum">03</div>
+        <div class="sr-text-area rv-info">
+            <div class="srname">Brand Strategy & Identity</div>
+            <div class="srtags"><span class="srtag">Positioning</span><span class="srtag">Visual Identity</span></div>
+            <p class="srdesc">Comprehensive brand positioning and visual identity systems that give your company a distinctive market presence.</p>
+            <div class="srlink"><a class="tlink" href="#" onclick="gP('contact');return false">Enquire →</a></div>
+        </div>
+        <div class="sr-img-area rv-visual">
+            <div class="srimg-wrap"><img src="img/ser3.jpg" alt="Brand Strategy"></div>
+        </div>
+    </div>
+
+    <div class="srow rv">
+       <div class="srnum">04</div>
+      <div class="sr-img-area rv-visual">
+            <div class="srimg-wrap"><img src="img/ser4.webp" alt="Digital Marketing"></div>
+        </div>
+        <div class="sr-text-area rv-info">
+            <div class="srname">Digital Marketing</div>
+            <div class="srtags"><span class="srtag">SEO/SEM</span><span class="srtag">Social Media</span></div>
+            <p class="srdesc">Data-driven campaigns engineered for performance and measurable ROI across all digital channels.</p>
+            <div class="srlink"><a class="tlink" href="#" onclick="gP('contact');return false">Enquire →</a></div>
+        </div>
+    </div>
+
+    <div class="srow rv">
+        <div class="srnum">05</div>
+        <div class="sr-text-area rv-info">
+            <div class="srname">Brand Strategy & Identity</div>
+            <div class="srtags"><span class="srtag">Positioning</span><span class="srtag">Visual Identity</span></div>
+            <p class="srdesc">Comprehensive brand positioning and visual identity systems that give your company a distinctive market presence.</p>
+            <div class="srlink"><a class="tlink" href="#" onclick="gP('contact');return false">Enquire →</a></div>
+        </div>
+        <div class="sr-img-area rv-visual">
+            <div class="srimg-wrap"><img src="img/ser1.webp" alt="Brand Strategy"></div>
+        </div>
+      </div>
+
+      <div class="srow rv">
+       <div class="srnum">06</div>
+      <div class="sr-img-area rv-visual">
+            <div class="srimg-wrap"><img src="img/seer6.webp" alt="Digital Marketing"></div>
+        </div>
+        <div class="sr-text-area rv-info">
+            <div class="srname">Digital Marketing</div>
+            <div class="srtags"><span class="srtag">SEO/SEM</span><span class="srtag">Social Media</span></div>
+            <p class="srdesc">Data-driven campaigns engineered for performance and measurable ROI across all digital channels.</p>
+            <div class="srlink"><a class="tlink" href="#" onclick="gP('contact');return false">Enquire →</a></div>
+        </div>
+    </div>
+</div>
+  <section class="sec" style="background:var(--BG3)">
+    <div class="rv" style="text-align:center;max-width:460px;margin:0 auto"><div class="slabel" style="justify-content:center">How We Work</div><h2 class="sh" style="text-align:center">A proven process for <em>exceptional outcomes</em></h2></div>
+    <div class="ptl rv">
+      <div class="ptl-inner">
+        <div class="ptl-step"><div class="ptl-circ">1</div><div class="ptl-name">Discovery</div><p class="ptl-d">Deep immersion into your brand, market, competitors, and audience.</p></div>
+        <div class="ptl-step"><div class="ptl-circ">2</div><div class="ptl-name">Strategy</div><p class="ptl-d">A bespoke roadmap with measurable goals and creative direction.</p></div>
+        <div class="ptl-step"><div class="ptl-circ">3</div><div class="ptl-name">Creation</div><p class="ptl-d">Masterful execution across every channel and brand asset.</p></div>
+        <div class="ptl-step"><div class="ptl-circ">4</div><div class="ptl-name">Launch</div><p class="ptl-d">Precise deployment to maximise reach and first-impression impact.</p></div>
+        <div class="ptl-step"><div class="ptl-circ">5</div><div class="ptl-name">Optimise</div><p class="ptl-d">Real-time tracking and refinement to continuously compound results.</p></div>
+      </div>
+    </div>
+  </section>
+  <div class="ctab rv"><div class="ctai"><h2 class="ctah">Which service is right<br>for your <em>brand?</em></h2><a class="bG" href="#" onclick="gP('contact');return false"><span>Let's Talk</span></a></div></div>
+  <footer><div class="fg2"><div><a class="nlogo fnlogo" href="#" onclick="gP('home');return false"><svg class="nemblem" width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="#D4AF37" stroke-width="1.2"/><path d="M20 5 L27 20 L20 35 L13 20 Z" stroke="#D4AF37" stroke-width="1.2" fill="none"/><circle cx="20" cy="20" r="2.5" fill="#D4AF37" opacity=".85"/></svg><div class="nname"><b>Venus Communication</b><small>Premium Agency</small></div></a><p class="fbp">Premium marketing and strategic communication for brands that refuse to be ordinary.</p></div><div><div class="fh">Navigate</div><ul class="ful"><li><a href="#" onclick="gP('home');return false">Home</a></li><li><a href="#" onclick="gP('about');return false">About</a></li><li><a href="#" onclick="gP('services');return false">Services</a></li><li><a href="#" onclick="gP('contact');return false">Contact</a></li></ul></div><div><div class="fh">Services</div><ul class="ful"><li><a href="#">Brand Strategy</a></li><li><a href="#">Digital Marketing</a></li><li><a href="#">Creative Direction</a></li><li><a href="#">PR & Comms</a></li></ul></div><div><div class="fh">Contact</div><ul class="ful"><li><a href="#">hello@venuscommunication.com</a></li><li><a href="#">+1 604 123 4567</a></li><li><a href="#">Vancouver, BC</a></li></ul></div></div><div class="fbot"><span class="fcopy">© 2025 Venus Communication. All rights reserved.</span><div class="fsoc"><a href="#">in</a><a href="#">ig</a><a href="#">𝕏</a><a href="#">fb</a></div></div></footer>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<div class="page" id="pg-contact">
+  <div class="ticker"><div class="ticker-inner"><div class="ti"><div class="ti-dot"></div>Get In Touch<b> · We Respond Within 24h</b></div><div class="ti"><div class="ti-dot"></div>Book a Consultation<b> · Free Brand Audit</b></div><div class="ti"><div class="ti-dot"></div>hello@venuscommunication.com<b> · +1 604 123 4567</b></div><div class="ti"><div class="ti-dot"></div>Get In Touch<b> · We Respond Within 24h</b></div><div class="ti"><div class="ti-dot"></div>Book a Consultation<b> · Free Brand Audit</b></div><div class="ti"><div class="ti-dot"></div>hello@venuscommunication.com<b> · +1 604 123 4567</b></div></div></div>
+  <div class="cgrid">
+    <div class="rvL">
+      <div class="slabel">Get In Touch</div>
+      <h1 class="ch">Let's start a <em>conversation</em></h1>
+      <p class="cp">Tell us about your brand and your ambitions. Our team will respond within one business day with ideas, not just answers.</p>
+      <div class="cdet"><div class="cion">✉</div><div><div class="cdl">Email</div><div class="cdv">hello@venuscommunication.com</div></div></div>
+      <div class="cdet"><div class="cion">✆</div><div><div class="cdl">Phone</div><div class="cdv">+1 604 123 4567</div></div></div>
+      <div class="cdet"><div class="cion">◎</div><div><div class="cdl">Location</div><div class="cdv">900 W Georgia St, Vancouver, BC</div></div></div>
+      <div class="cdet"><div class="cion">◷</div><div><div class="cdl">Business Hours</div><div class="cdv">Mon – Fri, 9 AM – 6 PM PST</div></div></div>
+      <div style="margin-top:44px;padding:28px;background:rgba(75,46,131,.05);border:1px solid rgba(75,46,131,.1)">
+        <div class="slabel" style="margin-bottom:12px">Free Brand Audit</div>
+        <p style="font-size:14px;color:var(--TX2);line-height:1.7;margin-bottom:16px">Book a consultation and receive a complimentary 30-minute brand audit. No commitment, just clarity.</p>
+        <a class="tlink" href="#">Book Your Free Audit →</a>
+      </div>
+    </div>
+    <div class="rvR">
+      <div class="fg"><label class="fl">Your Name *</label><input class="fi" type="text" placeholder="Full name"><div class="fline"></div></div>
+      <div class="fg"><label class="fl">Email Address *</label><input class="fi" type="email" placeholder="your@email.com"><div class="fline"></div></div>
+      <div class="fg"><label class="fl">Company</label><input class="fi" type="text" placeholder="Company name"><div class="fline"></div></div>
+      <div class="fg"><label class="fl">Service Interest</label><select class="fi" style="appearance:none;cursor:none"><option value="" disabled selected>Select a service...</option><option>Brand Strategy & Identity</option><option>Digital Marketing</option><option>Creative Direction</option><option>PR & Communications</option><option>Performance Advertising</option><option>Growth Strategy</option></select><div class="fline"></div></div>
+      <div class="fg"><label class="fl">Budget Range</label><select class="fi" style="appearance:none;cursor:none"><option value="" disabled selected>Select budget...</option><option>$5,000 – $15,000/mo</option><option>$15,000 – $30,000/mo</option><option>$30,000 – $60,000/mo</option><option>$60,000+/mo</option></select><div class="fline"></div></div>
+      <div class="fg"><label class="fl">Your Message *</label><textarea class="fi ta" placeholder="Tell us about your project..."></textarea><div class="fline"></div></div>
+      <button class="bG" id="SB" style="width:100%;justify-content:center;border:none" onclick="doSubmit(this)"><span>Send Message</span><span> →</span></button>
+      <p style="font-size:12px;color:var(--TX3);margin-top:14px;text-align:center">We typically respond within one business day. Your information is kept confidential.</p>
+    </div>
+  </div>
+  <footer><div class="fg2"><div><a class="nlogo fnlogo" href="#" onclick="gP('home');return false"><svg class="nemblem" width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="#D4AF37" stroke-width="1.2"/><path d="M20 5 L27 20 L20 35 L13 20 Z" stroke="#D4AF37" stroke-width="1.2" fill="none"/><circle cx="20" cy="20" r="2.5" fill="#D4AF37" opacity=".85"/></svg><div class="nname"><b>Venus Communication</b><small>Premium Agency</small></div></a><p class="fbp">Premium marketing and strategic communication for brands that refuse to be ordinary.</p></div><div><div class="fh">Navigate</div><ul class="ful"><li><a href="#" onclick="gP('home');return false">Home</a></li><li><a href="#" onclick="gP('about');return false">About</a></li><li><a href="#" onclick="gP('services');return false">Services</a></li><li><a href="#" onclick="gP('contact');return false">Contact</a></li></ul></div><div><div class="fh">Services</div><ul class="ful"><li><a href="#">Brand Strategy</a></li><li><a href="#">Digital Marketing</a></li><li><a href="#">Creative Direction</a></li><li><a href="#">PR & Comms</a></li></ul></div><div><div class="fh">Contact</div><ul class="ful"><li><a href="#">hello@venuscommunication.com</a></li><li><a href="#">+1 604 123 4567</a></li><li><a href="#">Vancouver, BC</a></li></ul></div></div><div class="fbot"><span class="fcopy">© 2025 Venus Communication. All rights reserved.</span><div class="fsoc"><a href="#">in</a><a href="#">ig</a><a href="#">𝕏</a><a href="#">fb</a></div></div></footer>
+</div>
+
+<script>
+/* ═══ LOADER ═══ */
+(()=>{
+  const b=document.getElementById('LB'),p=document.getElementById('LP'),ring=document.getElementById('LRING');
+  const circ=2*Math.PI*35;
+  let v=0;
+  const iv=setInterval(()=>{
+    v+=Math.random()*14+2;if(v>100)v=100;
+    b.style.width=v+'%';p.textContent=Math.floor(v)+'%';
+    if(ring)ring.style.strokeDashoffset=circ-(circ*v/100);
+    if(v>=100){clearInterval(iv);setTimeout(()=>{
+      document.getElementById('LDR').classList.add('done');
+      initHero3D();buildHeroTitle();doReveal();calcROI();
+    },350);}
+  },55);
+})();
+
+/* ═══ CURSOR ═══ */
+let mx=0,my=0,rx=0,ry=0;
+const CD=document.getElementById('CD'),CR=document.getElementById('CR');
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function aC(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;
+  CD.style.left=mx+'px';CD.style.top=my+'px';
+  CR.style.left=rx+'px';CR.style.top=ry+'px';
+  requestAnimationFrame(aC);
+})();
+function bindCursor(){
+  document.querySelectorAll('a,button,.scard,.vcard,.tmcard,.tcb,.tdot,.mlo,.srow,.fsoc a,.sc,.ptl-step,.cdet,.cscard,.award-card,.ai-chip').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('cL'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('cL'));
+  });
+  document.querySelectorAll('input[type=text],input[type=email],textarea,.ai-inp').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('cTxt'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('cTxt'));
+  });
+}
+bindCursor();
+
+/* ═══ NAV ═══ */
+window.addEventListener('scroll',()=>document.getElementById('NAV').classList.toggle('scrolled',window.scrollY>44));
+
+/* ═══ PAGE ═══ */
+function gP(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pg-'+n).classList.add('active');
+  document.querySelectorAll('.nlinks a').forEach(a=>a.classList.remove('on'));
+  const nl=document.getElementById('nl-'+n);if(nl)nl.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>{doReveal();bindCursor();},120);
+  if(n==='about')setTimeout(initAbout3D,200);
+  return false;
+}
+
+/* ═══ REVEAL ═══ */
+function doReveal(){
+  const els=document.querySelectorAll('.rv,.rvL,.rvR,.rvS');
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.1});
+  els.forEach(e=>{e.classList.remove('in');io.observe(e);});
+}
+
+/* ═══ HERO TITLE ═══ */
+function buildHeroTitle(){
+  const words=['We ','Elevate ','Brands ','Through ','Strategic ','Communication'];
+  const el=document.getElementById('HT');el.innerHTML='';
+  words.forEach((w,wi)=>{
+    if(wi===4){el.appendChild(document.createElement('br'));}
+    const wd=document.createElement('span');wd.style.display='inline-block';wd.style.marginRight='.18em';
+    const isE=wi===1;
+    if(isE){const em=document.createElement('em');[...w.trim()].forEach((ch,ci)=>{const s=document.createElement('span');s.className='chr';s.textContent=ch;s.style.animationDelay=(0.55+wi*.07+ci*.03)+'s';em.appendChild(s);});wd.appendChild(em);}
+    else{[...w].forEach((ch,ci)=>{const s=document.createElement('span');s.className='chr';s.textContent=ch===' '?'\u00a0':ch;s.style.animationDelay=(0.55+wi*.07+ci*.03)+'s';wd.appendChild(s);});}
+    el.appendChild(wd);
+  });
+}
+
+/* ═══ THREE.JS HERO — light palette ═══ */
+let hR,hS,hC,hT=0,hMx=0,hMy=0,hKnot,hParts;
+function initHero3D(){
+  const cv=document.getElementById('hc');if(!cv||!window.THREE)return;
+  hS=new THREE.Scene();
+  hC=new THREE.PerspectiveCamera(60,cv.clientWidth/cv.clientHeight,.1,1000);
+  hC.position.z=26;
+  hR=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  hR.setSize(cv.clientWidth,cv.clientHeight);hR.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  /* particles — light mode: dark purple & gold dots */
+  const N=1800,pos=new Float32Array(N*3),col=new Float32Array(N*3);
+  for(let i=0;i<N;i++){
+    pos[i*3]=(Math.random()-.5)*100;pos[i*3+1]=(Math.random()-.5)*70;pos[i*3+2]=(Math.random()-.5)*50;
+    const g=Math.random();
+    if(g>.75){col[i*3]=.83;col[i*3+1]=.686;col[i*3+2]=.216;}
+    else if(g>.5){col[i*3]=.29;col[i*3+1]=.18;col[i*3+2]=.51;}
+    else{col[i*3]=.82;col[i*3+1]=.8;col[i*3+2]=.92;}
+  }
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+  hParts=new THREE.Points(g,new THREE.PointsMaterial({size:.14,vertexColors:true,transparent:true,opacity:.5,sizeAttenuation:true}));
+  hS.add(hParts);
+  hKnot=new THREE.Mesh(new THREE.TorusKnotGeometry(7,1.5,200,28,2,3),new THREE.MeshBasicMaterial({color:0x4B2E83,wireframe:true,transparent:true,opacity:.1}));
+  hS.add(hKnot);
+  hS.add(new THREE.Mesh(new THREE.TorusGeometry(12,0.04,12,90),new THREE.MeshBasicMaterial({color:0xB8960C,transparent:true,opacity:.1})));
+  hS.add(new THREE.Mesh(new THREE.SphereGeometry(16,24,14),new THREE.MeshBasicMaterial({color:0x4B2E83,wireframe:true,transparent:true,opacity:.03})));
+  [[10,.05,0xB8960C,.07],[8,.04,0x4B2E83,.08],[14,.04,0xB8960C,.05]].forEach(([r,t,c,o])=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,8,80),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o}));m.rotation.x=Math.random()*Math.PI;m.rotation.y=Math.random()*Math.PI;hS.add(m);});
+  document.addEventListener('mousemove',e=>{hMx=(e.clientX/window.innerWidth-.5)*2;hMy=-(e.clientY/window.innerHeight-.5)*2;});
+  window.addEventListener('resize',()=>{hC.aspect=cv.clientWidth/cv.clientHeight;hC.updateProjectionMatrix();hR.setSize(cv.clientWidth,cv.clientHeight);});
+  (function loop(){requestAnimationFrame(loop);hT+=.003;
+    hKnot.rotation.x=hT*.42;hKnot.rotation.y=hT*.68;
+    hParts.rotation.y=hT*.018;hParts.rotation.x=hT*.008;
+    hC.position.x+=(hMx*4-hC.position.x)*.02;hC.position.y+=(hMy*2.5-hC.position.y)*.02;
+    hC.lookAt(hS.position);hR.render(hS,hC);
+  })();
+}
+
+/* ═══ ABOUT 3D ═══ */
+let aInited=false;
+function initAbout3D(){
+  if(aInited)return;aInited=true;
+  const cv=document.getElementById('ac');if(!cv||!window.THREE)return;
+  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,cv.clientWidth/cv.clientHeight,.1,100);
+  C.position.z=8;
+  const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  R.setSize(cv.clientWidth,cv.clientHeight);R.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  const ico=new THREE.Mesh(new THREE.IcosahedronGeometry(3,1),new THREE.MeshBasicMaterial({color:0x4B2E83,wireframe:true,transparent:true,opacity:.2}));
+  const ico2=new THREE.Mesh(new THREE.IcosahedronGeometry(2,0),new THREE.MeshBasicMaterial({color:0xB8960C,wireframe:true,transparent:true,opacity:.1}));
+  S.add(ico);S.add(ico2);
+  let t=0;(function loop(){requestAnimationFrame(loop);t+=.005;ico.rotation.y=t;ico.rotation.x=t*.42;ico2.rotation.y=-t*.7;ico2.rotation.z=t*.3;R.render(S,C);})();
+}
+
+/* ═══ COUNT UP ═══ */
+const cObs=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){
+  document.querySelectorAll('.cu').forEach(el=>{
+    const tgt=+el.dataset.t,dur=1900;let st=null;
+    (function step(ts){if(!st)st=ts;const p=Math.min((ts-st)/dur,1);el.textContent=Math.floor(p*tgt);if(p<1)requestAnimationFrame(step);})(performance.now());
+  });cObs.disconnect();}});},{threshold:.3});
+const sEl=document.querySelector('.stats');if(sEl)cObs.observe(sEl);
+
+/* ═══ TESTIMONIALS ═══ */
+let tI=0;
+function goT(i){tI=i;document.getElementById('TT').style.transform=`translateX(-${i*100}%)`;document.querySelectorAll('.tdot').forEach((d,j)=>d.classList.toggle('on',j===i));}
+function mvT(d){const n=document.querySelectorAll('.tcard').length;goT((tI+d+n)%n);}
+let tAuto=setInterval(()=>mvT(1),5600);
+const tt=document.getElementById('TT');
+if(tt){tt.addEventListener('mouseenter',()=>clearInterval(tAuto));tt.addEventListener('mouseleave',()=>{tAuto=setInterval(()=>mvT(1),5600);});}
+
+/* ═══ ROI CALCULATOR ═══ */
+function fmtK(n){if(n>=1000000)return'$'+(n/1000000).toFixed(1)+'M';if(n>=1000)return'$'+Math.round(n/1000)+'K';return'$'+n;}
+function calcROI(){
+  const budget=+document.getElementById('RS1').value;
+  const revenue=+document.getElementById('RS2').value;
+  const mult=+document.getElementById('RIND').value;
+  document.getElementById('RV1').textContent=fmtK(budget);
+  document.getElementById('RV2').textContent=fmtK(revenue);
+  const uplift=revenue*0.28*mult;
+  const rNum=document.getElementById('RNUM');
+  rNum.textContent=fmtK(uplift);
+  rNum.style.transform='scale(1.05)';setTimeout(()=>rNum.style.transform='',200);
+  document.getElementById('RB1').textContent='+'+Math.round(28+mult*2)+'%';
+  document.getElementById('RB2').textContent='+'+Math.round(38+mult*3)+'%';
+  document.getElementById('RB3').textContent='+'+Math.round(16+mult*2)+'%';
+  document.getElementById('RB4').textContent=mult.toFixed(1)+'×';
+}
+
+/* ═══ CONTACT SUBMIT ═══ */
+function doSubmit(btn){
+  btn.innerHTML='<span>Sending...</span>';btn.disabled=true;
+  setTimeout(()=>{btn.innerHTML='<span>✓ Message Sent — We\'ll be in touch!</span>';btn.style.background='#22c55e';
+    setTimeout(()=>{btn.innerHTML='<span>Send Message</span><span> →</span>';btn.style.background='';btn.disabled=false;},3500);
+  },1400);
+}
+
+/* ═══ AI CHAT WIDGET ═══ */
+let aiOpen=false;
+function toggleAI(){
+  aiOpen=!aiOpen;
+  document.getElementById('AIP').classList.toggle('open',aiOpen);
+  document.getElementById('AITOG').classList.toggle('open',aiOpen);
+}
+const aiResponses={
+  'services':['We offer six core services: Brand Strategy, Digital Marketing, Creative Direction, PR & Communications, Performance Advertising, and Growth Strategy & Consulting. Which interests you most?'],
+  'get started':['Getting started is easy! Book a free 30-minute brand audit consultation. Just click "Book Consultation" in the nav or visit our Contact page. No commitment required.'],
+  'why venus':['Venus stands apart through our combination of strategic rigour and creative excellence. Our 98% client retention rate speaks for itself — we deliver measurable results, not just beautiful work.'],
+  'pricing':['Our engagements typically start from $8,000/month for focused services up to $60,000+/month for comprehensive brand partnerships. We\'d love to tailor a scope to your goals.'],
+  'contact':['You can reach us at hello@venuscommunication.com or +1 604 123 4567. We respond within one business day — often much faster!'],
+  'default':['Great question! I\'d recommend speaking directly with our strategy team for the most tailored answer. Would you like me to help you book a free consultation?','Thanks for reaching out! Our team specialises in exactly these kinds of brand challenges. Let me connect you with the right person — shall I help you book a call?']
+};
+function aiSend(){
+  const inp=document.getElementById('AIINP');const txt=inp.value.trim();if(!txt)return;
+  addAIMsg(txt,'user');inp.value='';document.getElementById('AICHIPS').style.display='none';
+  setTimeout(()=>{
+    addAIMsg('···','typing');
+    setTimeout(()=>{
+      const msgs=document.getElementById('AIMS');const typing=msgs.querySelector('.typing');if(typing)typing.remove();
+      let resp=aiResponses.default[Math.floor(Math.random()*aiResponses.default.length)];
+      const low=txt.toLowerCase();
+      for(const[k,v]of Object.entries(aiResponses)){if(low.includes(k)){resp=v[0];break;}}
+      addAIMsg(resp,'bot');
+    },1100);
+  },300);
+}
+function aiChip(txt){document.getElementById('AIINP').value=txt;aiSend();}
+function addAIMsg(txt,cls){
+  const msgs=document.getElementById('AIMS');
+  const d=document.createElement('div');d.className='ai-msg '+cls;d.textContent=txt;
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+
+/* ═══ MAGNETIC BUTTONS ═══ */
+document.querySelectorAll('.bG').forEach(el=>{
+  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();const dx=e.clientX-r.left-r.width/2;const dy=e.clientY-r.top-r.height/2;el.style.transform=`translateY(-3px) translate(${dx*.14}px,${dy*.18}px)`;});
+  el.addEventListener('mouseleave',()=>el.style.transform='');
+});
+
+/* ═══ PARALLAX HERO DECORATORS ═══ */
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  document.querySelectorAll('.hf1').forEach(e=>e.style.transform=`translateY(${y*.15}px) rotate(${y*.01}deg)`);
+  document.querySelectorAll('.hf2').forEach(e=>e.style.transform=`translateY(${-y*.1}px) rotate(${-y*.008}deg)`);
+  document.querySelectorAll('.hf3,.hf4').forEach(e=>e.style.transform=`translateY(${y*.08}px)`);
+});
+
+/* init */
+window.addEventListener('load',doReveal);
+</script>
+</body>
+</html>
